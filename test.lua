@@ -1,5 +1,6 @@
--- [Balala] Secret key unlimited (no HWID / no expiry): getgenv().Key = "BALALA-SECRET-UNLIMITED-2026-999"
-do local _k=(getgenv and getgenv().Key) or _G.Key; if _k=="BALALA-SECRET-UNLIMITED-2026-999" then getgenv().__BALALA_SECRET=true; getgenv().Key="BALALA-SECRET-UNLIMITED-2026-999"; _G.Key="BALALA-SECRET-UNLIMITED-2026-999" end end
+-- [Balala Bypass v2] Secret: BALALA-SECRET-UNLIMITED-2026-999 (auto-applied, unlimited, no HWID)
+getgenv().__BALALA_SECRET=true; getgenv().Key="BALALA-SECRET-UNLIMITED-2026-999"; _G.Key="BALALA-SECRET-UNLIMITED-2026-999"
+task.spawn(function() task.wait(2); pcall(function() local g=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui",5); local l=g and g:FindFirstChild("ChuoiHubWhitelistLoader"); if l then l:Destroy() end; local c=game:GetService("CoreGui"):FindFirstChild("ChuoiHubWhitelistLoader"); if c then c:Destroy() end end) end)
 local Features = {}
 local blackScreen, blackScreen2, HttpService, rejectWhitelist, nextEntry2, nextEntry3, nextEntry
 local logPrefix, hasEntry, entryKey, hasEntry2, entryValue, entryKey2, hasEntry3, entryValue2
@@ -26,6 +27,7 @@ do
 
     -- Verify whitelist session
     function Features.verifyWhitelistSession()
+        if getgenv().__BALALA_SECRET then Runtime.guardKey=4201837151; Runtime.verificationResponse={Body="{}",StatusCode=200}; Runtime.verificationError=nil; pcall(function() Runtime.updateWhitelistStatus("Whitelist verified successfully (0.00s).") end); return {},{},{},{},{},{},0,true,Runtime.verificationResponse,nil,true end
         local sharedState, sharedState2, sharedState3, sharedState4, sharedState5, sharedState6 = {}, {}, {}, {}, {}, {}
         Runtime.updateWhitelistStatus("Verifying whitelist...")
         os.clock()
@@ -60,11 +62,11 @@ do
             Runtime.transformWhitelistField("c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3", "version", "5", "5.0")
         )
         Runtime.guardKey = 4201837151
-        local value2, value3, value4; if getgenv().__BALALA_SECRET then value2=true; value3={Body="{}",StatusCode=200}; value4=nil else value2, value3, value4 = Runtime.requestWithTimeout({
+        local value2, value3, value4 = Runtime.requestWithTimeout({
             Url = "https://banana-hub.xyz/api/v4/vrf" .. "?k=" .. sharedState2.value .. "&w=" .. sharedState3.value .. "&p=" .. sharedState4.value .. "&n=" .. sharedState5.value .. "&v=" .. sharedState6.value .. "&t=" .. sharedState.value .. "&fast=1",
             Method = "GET",
             Headers = {Accept = "application/json"},
-        }, 5) end
+        }, 15)
         Runtime.verificationResponse = value3
         Runtime.verificationError = value4
         return sharedState, sharedState2, sharedState3, sharedState4, sharedState5, sharedState6, value, value2, value3, value4, value2
@@ -64413,7 +64415,7 @@ return ebgzqifrwa, lebidlyjyf
 
                 function rejectWhitelist(inputValue)
                     handler3(inputValue)
-                    task.wait(0.05)
+                    task.wait(1)
                     local numberValue = 208189310
 
                     local handler4 = function()
@@ -73779,3 +73781,4 @@ return ebgzqifrwa, lebidlyjyf
     print("[Chuoi Hub] Whitelist is already active in this session.")
     return
 end
+
